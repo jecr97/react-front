@@ -1,0 +1,425 @@
+/* Main Container and Background */
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #FF5722 0%, #FF7043 25%, #2196F3 60%, #1976D2 100%);
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(255, 152, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(33, 150, 243, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glassmorphism Container */
+.glassmorphism-container {
+  width: 80%;
+  max-width: 1400px;
+  height: 90vh;
+  max-height: 1500px;
+  min-height: 720px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  box-shadow: 
+    0 8px 32px 0 rgba(31, 38, 135, 0.25),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.2);
+  overflow: auto;
+  position: relative;
+  z-index: 1;
+  animation: slideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glassmorphism-container::webkit-scrollbar {
+  width: 8px;
+}
+
+.glassmorphism-container::webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.glassmorphism-container::webkit-scrollbar-thumb {
+  background: rgba(102, 126, 234, 0.5);
+  border-radius: 4px;
+}
+
+.glassmorphism-container::webkit-scrollbar-thumb:hover {
+  background: rgba(102, 126, 234, 0.8);
+}
+
+/* Fusion Button Container */
+.fusion-button-container {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  animation: slideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Card Inner Animation */
+.card-inner {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Status Component Styling */
+.status-container {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Scrollbar Styling for Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(102, 126, 234, 0.5) rgba(255, 255, 255, 0.05);
+}
+
+/* Responsive Design */
+@media (max-width: 1400px) {
+  .glassmorphism-container {
+    width: 85%;
+    max-height: 1400px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .glassmorphism-container {
+    width: 90%;
+    height: 85vh;
+    max-height: 1300px;
+    min-height: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: 10px;
+  }
+
+  .glassmorphism-container {
+    width: 95%;
+    height: 80vh;
+    max-height: 1000px;
+    min-height: 500px;
+    border-radius: 16px;
+  }
+
+  .fusion-button-container {
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .status-container {
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-container {
+    padding: 5px;
+    align-items: flex-start;
+  }
+
+  .glassmorphism-container {
+    width: 100%;
+    height: 100vh;
+    max-height: none;
+    min-height: 100vh;
+    border-radius: 12px;
+    margin-top: 10px;
+  }
+
+  .fusion-button-container {
+    bottom: 15px;
+  }
+
+  .fusion-button-container button {
+    font-size: 0.9rem !important;
+    padding: 12px 16px !important;
+  }
+}
+
+/* Dark Theme Text Colors */
+.glassmorphism-container {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.glassmorphism-container * {
+  color: inherit;
+}
+
+/* Transition and Transform Utilities */
+button {
+  transition: all 0.3s ease !important;
+}
+
+button:hover {
+  transform: translateY(-2px) !important;
+}
+
+button:active {
+  transform: translateY(0) !important;
+}
+
+/* Badge Styling */
+.MuiBadge-badge {
+  background: linear-gradient(135deg, #FF6B6B 0%, #FFB84D 100%) !important;
+  animation: pulse 2s infinite;
+}
+
+/* Dialog and Modal Styling */
+.MuiDialog-paper {
+  background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(22, 33, 62, 0.95) 100%) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.MuiDialogTitle-root {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white !important;
+}
+
+.MuiDialogContent-root {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* TextField Styling */
+.MuiTextField-root .MuiOutlinedInput-root {
+  color: white;
+}
+
+.MuiTextField-root .MuiOutlinedInput-notchedOutline {
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.MuiTextField-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: rgba(102, 126, 234, 0.5) !important;
+}
+
+.MuiTextField-root .MuiInputLabel-root {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.MuiTextField-root .MuiInputLabel-shrink {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Select Styling */
+.MuiSelect-root {
+  color: white !important;
+}
+
+.MuiOutlinedInput-root .MuiSelect-icon {
+  color: white !important;
+}
+
+.MuiMenu-paper {
+  background: rgba(26, 26, 46, 0.95) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.MuiMenuItem-root {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.MuiMenuItem-root:hover {
+  background: rgba(102, 126, 234, 0.2) !important;
+}
+
+.MuiMenuItem-root.Mui-selected {
+  background: rgba(102, 126, 234, 0.3) !important;
+  color: white !important;
+}
+
+/* Chip Styling */
+.MuiChip-filled {
+  font-weight: 600 !important;
+  border-radius: 20px !important;
+}
+
+.MuiChip-outlined {
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Pagination */
+.MuiPaginationItem-root {
+  color: rgba(255, 255, 255, 0.7) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.MuiPaginationItem-page.Mui-selected {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white !important;
+  border-color: #667eea !important;
+}
+
+.MuiPaginationItem-page:hover {
+  background-color: rgba(102, 126, 234, 0.1) !important;
+  border-color: #667eea !important;
+}
+
+/* Alert/Snackbar Styling */
+.MuiAlert-root {
+  background: rgba(26, 26, 46, 0.95) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+}
+
+.MuiAlert-standardSuccess {
+  background: rgba(76, 175, 80, 0.2) !important;
+  border-color: rgba(76, 175, 80, 0.4) !important;
+}
+
+.MuiAlert-standardError {
+  background: rgba(244, 67, 54, 0.2) !important;
+  border-color: rgba(244, 67, 54, 0.4) !important;
+}
+
+.MuiAlert-standardWarning {
+  background: rgba(255, 152, 0, 0.2) !important;
+  border-color: rgba(255, 152, 0, 0.4) !important;
+}
+
+.MuiAlert-standardInfo {
+  background: rgba(33, 150, 243, 0.2) !important;
+  border-color: rgba(33, 150, 243, 0.4) !important;
+}
+
+/* Loading Spinner */
+.MuiCircularProgress-root {
+  color: #667eea !important;
+}
+
+/* Typography Styling */
+.MuiTypography-root {
+  transition: color 0.3s ease;
+}
+
+/* Icon Button Styling */
+.MuiIconButton-root {
+  transition: all 0.2s ease;
+}
+
+.MuiIconButton-root:hover {
+  background-color: rgba(102, 126, 234, 0.1) !important;
+}
+
+/* Container Typography */
+.MuiContainer-root h1,
+.MuiContainer-root h2,
+.MuiContainer-root h3,
+.MuiContainer-root h4,
+.MuiContainer-root h5,
+.MuiContainer-root h6 {
+  color: white;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Print Media Query */
+@media print {
+  .fusion-button-container {
+    display: none;
+  }
+
+  .glassmorphism-container {
+    background: white;
+    border: none;
+  }
+}
+
+/* Performance and Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom Text Selection */
+::selection {
+  background: rgba(102, 126, 234, 0.5);
+  color: white;
+}
+
+::-moz-selection {
+  background: rgba(102, 126, 234, 0.5);
+  color: white;
+}
